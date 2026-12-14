@@ -540,7 +540,8 @@ body.locked{overflow:hidden}
 <div id="lightbox"><img alt=""></div>
 <audio id="music" loop preload="none"></audio>
 
-<script src="anh/web/album.js"></script>
+<!-- album.js tải mới mỗi phút (tránh bộ nhớ đệm), trong đó có BUILD = mã phiên bản ảnh -->
+<script>document.write('<script src="anh/web/album.js?t=' + Math.floor(Date.now() / 60000) + '"><\/script>');</script>
 <script>
 /* =====================================================================
    THÔNG TIN THIỆP — sửa ở đây
@@ -605,7 +606,7 @@ const CONFIG = {
   const second = side === "gai" ? C.groom : C.bride;
   const events = C.events[side];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const src = p => encodeURI(p);
+  const src = p => encodeURI(p) + (window.BUILD ? "?v=" + window.BUILD : "");   // ảnh đổi là link đổi → không dính ảnh cũ
   const DOW = ["Chủ Nhật","Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy"];
   const parseDate = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
   const pad = n => String(n).padStart(2, "0");
