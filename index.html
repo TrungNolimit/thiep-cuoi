@@ -540,6 +540,7 @@ body.locked{overflow:hidden}
 <div id="lightbox"><img alt=""></div>
 <audio id="music" loop preload="none"></audio>
 
+<script src="anh/web/album.js"></script>
 <script>
 /* =====================================================================
    THÔNG TIN THIỆP — sửa ở đây
@@ -575,16 +576,16 @@ const CONFIG = {
     ],
   },
 
-  // Ảnh: bản nén cho web ở anh/web/ (ảnh gốc giữ ở anh/)
+  // Ảnh: KHÔNG sửa ở đây. Thay ảnh trong thư mục anh-thiep\ rồi bấm CAP-NHAT-THIEP.bat
   photos: {
-    hero:   "anh/web/127a9539.jpg",   // ảnh bìa (dọc)
-    second: "anh/web/127a8551.jpg",   // ảnh ngang dưới lịch
-    duoBg:  "anh/web/127a9989.jpg",   // ảnh nền
-    duo1:   "anh/web/127a9030.jpg",   // khung trái
-    duo2:   "anh/web/127a8623.jpg",   // khung phải
-    thanks: "anh/web/127a8964.jpg",   // ảnh cảm ơn cuối thiệp
+    hero:   "anh/web/bia.jpg",          // 1-bia
+    second: "anh/web/duoi-lich.jpg",    // 2-duoi-lich
+    duoBg:  "anh/web/nen.jpg",          // 3-nen
+    duo1:   "anh/web/khung-trai.jpg",   // 4-khung-trai
+    duo2:   "anh/web/khung-phai.jpg",   // 5-khung-phai
+    thanks: "anh/web/cam-on.jpg",       // 6-cam-on
   },
-  album: ["9030","9539","8551","8623","8696","8964","9989","8183","8188"].map(n => `anh/web/127a${n}.jpg`),
+  album: window.ALBUM || [],            // anh-thiep\album\ → anh/web/album.js
 
   musicStart: 70,  // giây bắt đầu phát (điệp khúc 1:10). Hết bài thì quay lại đúng đoạn này.
   music: "nhac.mp3",   // Em Ellata - Đoạn kết (Happy Ending): đặt file nhac.mp3 cạnh index.html; thiếu file thì nút nhạc tự ẩn
