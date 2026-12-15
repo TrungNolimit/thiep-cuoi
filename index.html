@@ -128,6 +128,11 @@ img{display:block;max-width:100%}
 .icard > *{position:relative}
 .ic-lead{font-family:var(--sans);font-weight:500;font-size:14px;letter-spacing:.03em;color:#8A6748;line-height:1.5}
 .icard .guest{font-family:'LN British Green',var(--serif);text-transform:uppercase;font-size:25px;line-height:1.3;max-width:100%;padding:6px 12px 2px;margin:2px 0 6px}
+/* Tên khách dài tách 2 dòng ("Vợ chồng" / tên); mỗi dòng 1 hàng, 2 dòng cùng cỡ */
+.gsplit .gl.fit{display:block;width:100%;padding:0;white-space:nowrap}
+.icard .guest.gsplit{line-height:1.2;padding-top:8px}
+.op-art .op-g{z-index:3}
+.op-art .op-g.gsplit{height:auto;line-height:1.45;padding-top:calc(var(--u) * 4);font-family:'Great Vibes',cursive}   /* tên dài: font gọn hơn, nằm trên lớp lá */
 /* Tên cô dâu chú rể: font 1FTV VIP British Green (giống thiệp mẫu) — CHỈ dùng ở đây */
 .ic-name{font-family:'LN British Green',var(--serif);font-weight:400;text-transform:uppercase;letter-spacing:0;color:var(--nau);line-height:1.15;margin-top:10px;z-index:1}
 .icard .ic-name.fit{padding:2px 4px 0}
@@ -339,6 +344,18 @@ body.locked{overflow:hidden}
 #opener.open .op-t,#opener.open .op-g{opacity:0;transform:translateY(-12px)}
 
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .9s ease, transform .9s ease}
+/* Hiệu ứng chuyển động học từ thiệp mẫu (animate.css: 1s, chạy khi cuộn tới) */
+[data-anim]{opacity:0}
+[data-anim].an-in{opacity:1;animation-duration:1s;animation-fill-mode:both;animation-timing-function:ease}
+@keyframes fadeInLeft{from{opacity:0;transform:translate3d(-100%,0,0)}to{opacity:1;transform:none}}
+@keyframes fadeInRight{from{opacity:0;transform:translate3d(100%,0,0)}to{opacity:1;transform:none}}
+@keyframes fadeInUp{from{opacity:0;transform:translate3d(0,100%,0)}to{opacity:1;transform:none}}
+@keyframes rotateInDownLeft{from{opacity:0;transform-origin:left bottom;transform:rotate3d(0,0,1,-45deg)}to{opacity:1;transform-origin:left bottom;transform:none}}
+@keyframes rotateInDownRight{from{opacity:0;transform-origin:right bottom;transform:rotate3d(0,0,1,45deg)}to{opacity:1;transform-origin:right bottom;transform:none}}
+@keyframes flipInY{from{opacity:0;transform:perspective(400px) rotate3d(0,1,0,90deg);animation-timing-function:ease-in}
+  40%{transform:perspective(400px) rotate3d(0,1,0,-20deg);animation-timing-function:ease-in}
+  60%{opacity:1;transform:perspective(400px) rotate3d(0,1,0,10deg)}80%{transform:perspective(400px) rotate3d(0,1,0,-5deg)}to{opacity:1;transform:perspective(400px)}}
+@media (prefers-reduced-motion:reduce){[data-anim]{opacity:1!important;animation:none!important}}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.petal{display:none}}
 @media (max-width:370px){
@@ -402,23 +419,23 @@ body.locked{overflow:hidden}
   <!-- 1. Bìa ảnh -->
   <section class="hero">
     <img id="heroImg" alt="Ảnh cưới">
-    <div class="hero-top">We're getting married</div>
+    <div class="hero-top" data-anim="fadeInUp" data-delay="1">We're getting married</div>
     <div class="hero-text">
       <div class="script fit" id="heroNames" data-max="64"></div>
-      <div class="sod">SAVE OUR DATE</div>
-      <div class="hdate" id="heroDate"></div>
+      <div class="sod" data-anim="fadeInUp" data-delay="1">SAVE OUR DATE</div>
+      <div class="hdate" id="heroDate" data-anim="fadeInUp" data-delay="1"></div>
     </div>
   </section>
 
   <!-- 2. Mở đầu + lịch -->
   <section class="paper intro">
-    <div class="reveal">
-      <p class="story up">Hai trái tim, một câu chuyện tình yêu<br>được viết nên qua năm tháng...</p>
-      <p class="story up" style="margin-top:8px">Và giờ đây, một chương mới bắt đầu.</p>
-      <div class="vline"></div>
-      <div class="month up" id="monthTitle"></div>
-      <div class="cal" id="calGrid"></div>
-      <div class="script wday">Our wedding day</div>
+    <div>
+      <p class="story up" data-anim="fadeInUp" data-delay="0.5">Hai trái tim, một câu chuyện tình yêu<br>được viết nên qua năm tháng...</p>
+      <p class="story up" style="margin-top:8px" data-anim="fadeInUp" data-delay="0.5">Và giờ đây, một chương mới bắt đầu.</p>
+      <div class="vline" data-anim="fadeInUp" data-delay="0.5"></div>
+      <div class="month up" id="monthTitle" data-anim="fadeInUp"></div>
+      <div class="cal" id="calGrid" data-anim="fadeInUp"></div>
+      <div class="script wday" data-anim="fadeInUp" data-delay="1">Our wedding day</div>
     </div>
   </section>
 
@@ -428,8 +445,8 @@ body.locked{overflow:hidden}
   <section class="paper invite" id="invite">
     <span class="pearl" style="width:20px;height:20px;left:8px;top:300px"></span>
     <span class="pearl" style="width:18px;height:18px;right:12px;top:760px"></span>
-    <div class="reveal">
-      <svg class="mono" viewBox="0 0 186 247" id="mono"></svg>
+    <div>
+      <svg class="mono" viewBox="0 0 186 247" id="mono" data-anim="fadeInUp"></svg>
       <div class="fams" id="fams"></div>
     </div>
     <!-- Phong bì mở + thẻ mời bên trong -->
@@ -439,9 +456,9 @@ body.locked{overflow:hidden}
         <div class="ic-lead">Trân trọng kính mời</div>
         <div class="guest" id="guestName">Quý khách</div>
         <div class="ic-lead fit" id="inviteLine" data-max="14">tới dự lễ cưới của chúng tôi</div>
-        <div class="ic-name fit" id="n1" data-max="44"></div>
-        <div class="ic-and">&amp;</div>
-        <div class="ic-name fit" id="n2" data-max="44"></div>
+        <div class="ic-name fit" id="n1" data-max="44" data-anim="fadeInLeft" data-delay="0.6"></div>
+        <div class="ic-and" data-anim="fadeInUp" data-delay="0.6">&amp;</div>
+        <div class="ic-name fit" id="n2" data-max="44" data-anim="fadeInRight" data-delay="0.6"></div>
         <div id="icEvents"></div>
         <button type="button" class="ic-dir" id="icDir"><span class="ic-dir-i"><svg><use href="#pinI"/></svg></span>Chỉ đường</button>
       </div>
@@ -452,36 +469,36 @@ body.locked{overflow:hidden}
   <section class="ld tl-sec" id="tlSec">
     <div class="ld-in" style="--h:1175">
       <div class="im orn" style="--x:0;--y:13;--w:420;--hh:213"></div>
-      <div class="ld-g reveal">
-        <p class="tx w-wed" style="--x:59;--y:107;--w:259">Wedding</p>
-        <p class="tx w-tl" style="--x:187;--y:133;--w:237">Timeline</p>
+      <div class="ld-g">
+        <p class="tx w-wed" style="--x:59;--y:107;--w:259" data-anim="rotateInDownLeft">Wedding</p>
+        <p class="tx w-tl" style="--x:187;--y:133;--w:237" data-anim="rotateInDownRight">Timeline</p>
       </div>
       <div class="im rlace" style="--x:17.85;--y:217;--w:376.7;--hh:175"></div>
       <div class="im rlace flip" style="--x:17.85;--y:354.4;--w:376.7;--hh:255.7"></div>
       <div class="wseal" style="--x:175;--y:217;--w:69;--hh:69"></div>
-      <div class="ld-g reveal" id="tlItems"></div>
-      <div class="im hyd" style="--x:146;--y:633;--w:121;--hh:96.4"></div>
-      <div class="ld-g reveal">
-        <p class="tx w-dc" style="--x:43;--y:729;--w:326">Dress code / trang phục</p>
-        <p class="tx w-nt" style="--x:106;--y:793;--w:201">Neutral Tones</p>
+      <div class="ld-g" id="tlItems"></div>
+      <div class="im hyd" style="--x:146;--y:633;--w:121;--hh:96.4" data-anim="fadeInUp"></div>
+      <div class="ld-g">
+        <p class="tx w-dc" style="--x:43;--y:729;--w:326" data-anim="fadeInLeft" data-delay="1">Dress code / trang phục</p>
+        <p class="tx w-nt" style="--x:106;--y:793;--w:201" data-anim="fadeInUp" data-delay="1">Neutral Tones</p>
       </div>
       <div class="im rlace2" style="--x:20;--y:844;--w:380;--hh:301"></div>
-      <div class="ld-g reveal" id="dcItems"></div>
+      <div class="ld-g" id="dcItems"></div>
     </div>
   </section>
 
   <!-- 4. Ảnh nền + 2 khung -->
   <section class="duo">
     <img id="duoBg" alt="">
-    <div class="frames"><img id="duo1" alt=""><img id="duo2" alt=""></div>
+    <div class="frames"><img id="duo1" alt="" data-anim="fadeInLeft" data-delay="0.3"><img id="duo2" alt="" data-anim="fadeInRight" data-delay="0.3"></div>
     <div class="pearls" style="right:0;bottom:-9px" id="pearlRow1"></div>
   </section>
 
   <!-- 5. Đếm ngược + album -->
   <section class="paper">
-    <div class="cd-sec reveal">
-      <div class="script">Countdown</div>
-      <div class="cd">
+    <div class="cd-sec">
+      <div class="script" data-anim="fadeInUp">Countdown</div>
+      <div class="cd" data-anim="fadeInUp" data-delay="0.3">
         <div><b id="cdD">00</b><small>Ngày</small></div>
         <div><b id="cdH">00</b><small>Giờ</small></div>
         <div><b id="cdM">00</b><small>Phút</small></div>
@@ -489,8 +506,8 @@ body.locked{overflow:hidden}
       </div>
     </div>
     <div class="gallery" id="gallery" hidden>
-      <div class="g-main"><img id="gMain" alt="Album cưới"></div>
-      <div class="g-thumbs" id="gThumbs"></div>
+      <div class="g-main" data-anim="flipInY"><img id="gMain" alt="Album cưới"></div>
+      <div class="g-thumbs" id="gThumbs" data-anim="fadeInUp" data-delay="0.3"></div>
     </div>
     <span class="pearl" style="width:24px;height:24px;left:14px;bottom:-30px"></span>
     <span class="pearl" style="width:13px;height:13px;left:34px;bottom:-38px"></span>
@@ -498,10 +515,10 @@ body.locked{overflow:hidden}
 
   <!-- 6. Xác nhận tham dự -->
   <section class="paper rsvp-sec" id="rsvpSec">
-    <div class="reveal">
-      <div class="hd2"><div class="hd2-in"><p class="a" style="--x:48">Xác nhận</p><p class="b" style="--x:176">Tham dự</p></div></div>
-      <p class="rsvp-intro">Hãy xác nhận tham dự để chúng mình chuẩn bị đón tiếp thật chu đáo. Trân trọng!</p>
-      <form class="rsvp" id="rsvpForm" novalidate>
+    <div>
+      <div class="hd2"><div class="hd2-in"><p class="a" style="--x:48" data-anim="rotateInDownLeft">Xác nhận</p><p class="b" style="--x:176" data-anim="rotateInDownRight">Tham dự</p></div></div>
+      <p class="rsvp-intro" data-anim="fadeInUp" data-delay="0.3">Hãy xác nhận tham dự để chúng mình chuẩn bị đón tiếp thật chu đáo. Trân trọng!</p>
+      <form class="rsvp" id="rsvpForm" novalidate data-anim="fadeInUp">
         <input type="text" name="ten" id="rsvpName" placeholder="Tên của bạn" maxlength="80">
         <input type="text" name="quanhe" placeholder="Bạn là gì của Dâu Rể ?" maxlength="80">
         <div class="choice">
@@ -517,7 +534,7 @@ body.locked{overflow:hidden}
         <div class="script">Cảm ơn bạn!</div>
         <p id="rsvpDoneText">Chúng mình đã nhận được xác nhận của bạn.</p>
       </div>
-      <button class="btn btn-line" type="button" id="giftBtn2" hidden><svg><use href="#giftI"/></svg> GỬI QUÀ MỪNG CƯỚI</button>
+      <button class="btn btn-line" type="button" id="giftBtn2" hidden data-anim="fadeInUp"><svg><use href="#giftI"/></svg> GỬI QUÀ MỪNG CƯỚI</button>
     </div>
     <span class="pearl" style="width:22px;height:22px;right:20px;bottom:-12px"></span>
   </section>
@@ -526,8 +543,8 @@ body.locked{overflow:hidden}
   <section class="thanks">
     <img id="thanksImg" alt="">
     <div class="t">
-      <div class="script">Thank you!</div>
-      <p>Từ tận đáy lòng, chúng mình cảm ơn bạn đã dành tình cảm và có mặt trong ngày vui này. Sự hiện diện của bạn là món quà ý nghĩa nhất với gia đình chúng mình.</p>
+      <div class="script" data-anim="fadeInUp" data-delay="1">Thank you!</div>
+      <p data-anim="fadeInUp" data-delay="1">Từ tận đáy lòng, chúng mình cảm ơn bạn đã dành tình cảm và có mặt trong ngày vui này. Sự hiện diện của bạn là món quà ý nghĩa nhất với gia đình chúng mình.</p>
     </div>
   </section>
   <div class="foot" id="foot"></div>
@@ -676,12 +693,15 @@ const CONFIG = {
   const at = (x, y, w, extra = "") => `style="--x:${x};--y:${y};--w:${w}${extra}"`;
   $("tlItems").innerHTML = C.timeline.slice(0, 3).map((t, i) => {
     const y = 318 + i * 80.5;
-    return `<p class="tx t-time" ${at(51, y, 311)}>${esc(t.time)}</p><p class="tx t-what" ${at(58, y + 20, 297)}>${esc(t.what)}</p>`
-      + (i < Math.min(C.timeline.length, 3) - 1 ? `<div class="t-line" ${at(187, y + 55.8, 39)}></div>` : "");
+    return `<p class="tx t-time" ${at(51, y, 311)} data-anim="fadeInRight" data-delay=".5">${esc(t.time)}</p><p class="tx t-what" ${at(58, y + 20, 297)} data-anim="fadeInRight" data-delay=".5">${esc(t.what)}</p>`
+      + (i < Math.min(C.timeline.length, 3) - 1 ? `<div class="t-line" ${at(187, y + 55.8, 39)} data-anim="fadeInUp" data-delay=".5"></div>` : "");
   }).join("");
   const cols = C.dressCode.colors.slice(0, 5), dx = 42, x0 = 204.5 - ((cols.length - 1) * dx + 37) / 2;
-  $("dcItems").innerHTML = cols.map((c, i) => `<div class="dot" ${at(x0 + i * dx, 942, 37)} data-c="${esc(c)}"></div>`).join("")
-    + `<p class="tx dc-txt" ${at(54, 1010, 311)}>${esc(C.dressCode.text)}</p>`;
+  // chấm màu bay vào lần lượt như mẫu: 2 chấm đầu từ phải (0s), chấm 3 từ phải (.3s), chấm 4 từ trái (.6s)
+  const dotAnim = ["fadeInRight|0", "fadeInRight|0", "fadeInRight|.3", "fadeInLeft|.6", "fadeInLeft|.9"];
+  $("dcItems").innerHTML = cols.map((c, i) => { const [an, dl] = dotAnim[i].split("|");
+      return `<div class="dot" ${at(x0 + i * dx, 942, 37)} data-c="${esc(c)}" data-anim="${an}" data-delay="${dl}"></div>`; }).join("")
+    + `<p class="tx dc-txt" ${at(54, 1010, 311)} data-anim="fadeInRight" data-delay=".5">${esc(C.dressCode.text)}</p>`;
   $("dcItems").querySelectorAll(".dot").forEach(d => {
     const c = d.dataset.c; d.style.background = c;
     // màu sáng thì có viền nâu nhạt như mẫu
@@ -694,17 +714,32 @@ const CONFIG = {
 
   // Tên
   $("heroNames").dataset.max = 46;
-  $("heroNames").innerHTML = `<span class="hn">${esc(first.card || first.short)}</span><span class="amp-s">&amp;</span><span class="hn">${esc(second.card || second.short)}</span>`;
+  $("heroNames").innerHTML = `<span class="hn" data-anim="fadeInLeft" data-delay="1">${esc(first.card || first.short)}</span><span class="amp-s" data-anim="fadeInUp" data-delay="1">&amp;</span><span class="hn" data-anim="fadeInRight" data-delay="1">${esc(second.card || second.short)}</span>`;
   $("heroDate").textContent = `${pad(d0.getDate())}. ${pad(d0.getMonth()+1)}. ${d0.getFullYear()}`;
   $("n1").textContent = first.card || first.full;
   $("n2").textContent = second.card || second.full;
   $("foot").textContent = `${first.short} & ${second.short} · ${pad(d0.getDate())}.${pad(d0.getMonth()+1)}.${d0.getFullYear()}`;
-  if (guest) { $("guestName").textContent = guest; $("rsvpName").value = guest; $("wishName").value = guest; }
+  // Tên khách: cụm dài tách 2 dòng — "Vợ chồng / Gia đình..." 1 dòng, tên 1 dòng; hoặc tách trước chữ "và"
+  const splitGuest = n => {
+    let m = n.match(/^(Vợ chồng|Gia đình|Anh chị|Cô chú|Chú thím|Cô dì|Ông bà|Bố mẹ|Hai bác|Hai anh chị)\s+(.+)$/i);
+    if (m) return [m[1], m[2].charAt(0).toUpperCase() + m[2].slice(1)];
+    m = n.match(/^(.+?)\s+(và\s+.+)$/i);
+    if (m && n.length > 14) return [m[1], m[2]];
+    return null;
+  };
+  const putGuest = (el, name, max) => {
+    const parts = splitGuest(name);
+    if (!parts) { el.textContent = name; return; }
+    el.classList.remove("fit"); el.classList.add("gsplit");
+    el.innerHTML = parts.map(t => `<span class="gl fit" data-max="${max}">${esc(t)}</span>`).join("");
+  };
+  if (guest) { putGuest($("guestName"), guest, 25); $("rsvpName").value = guest; $("wishName").value = guest; }
 
   // Gia đình
   const fam = (t, f) => `<div><h3 class="up">${t}</h3><p>Ông ${esc(f.bo)}<br>Bà ${esc(f.me)}</p></div>`;
   const fams = [fam("Nhà Trai", C.nhaTrai), fam("Nhà Gái", C.nhaGai)];
   $("fams").innerHTML = (side === "gai" ? fams.reverse() : fams).join("");
+  [...$("fams").children].forEach((d, i) => { d.dataset.anim = i ? "fadeInRight" : "fadeInLeft"; });
   $("inviteLine").textContent = events.length > 1 ? "tới dự lễ thành hôn & tiệc cưới của chúng tôi" : "tới dự tiệc cưới của chúng tôi";
   // Huy hiệu chữ lồng: khung rococo (thiệp mẫu) + 2 chữ cái đầu lồng chéo kiểu "CQ", font British Green
   $("mono").innerHTML = `<image href="chat-lieu/khung-logo.webp" x="0" y="0" width="186" height="247"/>
@@ -792,13 +827,13 @@ const CONFIG = {
   }
 
   // ===== Màn mở thiệp: tên khách =====
-  $("opGuest").textContent = guest || "Quý khách";
+  putGuest($("opGuest"), guest || "Quý khách", 30);
   // Mở thiệp
   const opener = $("opener");
   const openCard = () => {
     if (opener.classList.contains("open")) return;
     opener.classList.add("open");
-    setTimeout(() => { opener.classList.add("gone"); document.body.classList.remove("locked"); }, 1500);
+    setTimeout(() => { opener.classList.add("gone"); document.body.classList.remove("locked"); window.__startAnims && window.__startAnims(); }, 1500);
     setTimeout(() => opener.remove(), 2600);
   };
   opener.addEventListener("click", openCard);
@@ -810,6 +845,11 @@ const CONFIG = {
       const max = +el.dataset.max, min = Math.max(9, max * .55);
       let size = max; el.style.fontSize = size + "px";
       while (el.scrollWidth > el.clientWidth && size > min) { size -= .5; el.style.fontSize = size + "px"; }
+    });
+    // Tên khách tách 2 dòng: 2 dòng cùng cỡ (lấy theo dòng dài hơn)
+    document.querySelectorAll(".gsplit").forEach(c => {
+      const ls = [...c.querySelectorAll(".gl")], m = Math.min(...ls.map(x => parseFloat(x.style.fontSize) || 99));
+      ls.forEach(x => x.style.fontSize = m + "px");
     });
     // 2 tên trên thẻ mời luôn cùng cỡ chữ (lấy theo tên dài hơn)
     const s = Math.min(parseFloat($("n1").style.fontSize), parseFloat($("n2").style.fontSize));
@@ -980,6 +1020,15 @@ const CONFIG = {
   // Hiện dần khi cuộn
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  // Hiệu ứng kiểu thiệp mẫu: gắn data-anim / data-delay, chạy 1 lần khi phần tử vào màn hình
+  const anIO = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target; el.style.animationName = el.dataset.anim; el.style.animationDelay = (+el.dataset.delay || 0) + "s";
+    el.classList.add("an-in"); anIO.unobserve(el);
+  }), { rootMargin: "0px 0px -6% 0px" });
+  const startAnims = () => document.querySelectorAll("[data-anim]:not(.an-in)").forEach(el => anIO.observe(el));
+  window.__startAnims = startAnims;
+  if (!$("opener")) startAnims();
 })();
 </script>
 </body>
