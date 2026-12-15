@@ -9,7 +9,7 @@
 <meta property="og:description" content="27 & 28.12.2026 — Rất mong được đón tiếp bạn">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme: light;
@@ -53,10 +53,21 @@ img{display:block;max-width:100%}
 /* ===== Bìa ảnh ===== */
 .hero{position:relative;aspect-ratio:2/3;max-height:100vh;width:100%;overflow:hidden;background:#3a2a20}
 .hero img{width:100%;height:100%;object-fit:cover}
+/* Câu đầu bìa (theo thiệp mẫu: font Desirable, trắng, cách đỉnh 49/420) */
+.hero{container-type:inline-size}
+.hero-top{position:absolute;left:0;right:0;top:calc(100cqw * 49 / 420);z-index:2;text-align:center;color:#fff;
+  font-family:'LN Desirable',var(--script);font-size:calc(100cqw * 29.14 / 420);line-height:1.6;white-space:nowrap;
+  text-shadow:0 1px 8px rgba(40,25,15,.45), 0 0 2px rgba(40,25,15,.25)}
+.hero::before{content:"";position:absolute;left:0;right:0;top:0;height:30%;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(30,20,14,.28),rgba(30,20,14,0))}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(30,20,14,.55) 100%)}
 .hero-text{position:absolute;left:0;right:0;bottom:6%;z-index:2;color:#fff;text-align:center;padding:0 18px}
 .hero-text .script{color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.35)}
 .hero-text .amp-s{font-size:.62em;opacity:.6;margin:0 .28em;vertical-align:.12em}
+/* Tên trên bìa: font British Green như thẻ mời, 2 dòng + "&" nhỏ ở giữa */
+#heroNames{font-family:'LN British Green',var(--serif);text-transform:uppercase;line-height:1.1;letter-spacing:0}
+#heroNames .hn{display:block}
+#heroNames .amp-s{display:block;font-family:var(--script);text-transform:none;font-size:.5em;line-height:.9;height:.62em;margin:-.08em 0 -.02em;opacity:.7;vertical-align:0}
 .hero-text .sod{font-family:var(--serif);letter-spacing:.14em;font-size:17px;opacity:.92;margin-top:6px;text-shadow:0 1px 6px rgba(0,0,0,.4)}
 .hero-text .hdate{font-family:var(--serif);letter-spacing:.08em;font-size:18px;opacity:.92;text-shadow:0 1px 6px rgba(0,0,0,.4)}
 
@@ -71,7 +82,7 @@ img{display:block;max-width:100%}
 .cal .c.hl{color:#fff;font-weight:600}
 .cal .c.hl svg{position:absolute;width:60px;height:60px;left:50%;top:50%;transform:translate(-46%,-50%);mix-blend-mode:multiply}
 .cal .c.hl span{position:relative;z-index:1;font-weight:500;text-shadow:0 0 2px rgba(140,20,30,.5)}
-.wday{font-size:46px;margin-top:26px}
+.wday{font-family:'LN Desirable',var(--script);font-size:32px;line-height:1.5;margin-top:28px}   /* font như "Our Special Day" thiệp mẫu */
 
 .photo-full{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 62%}
 .hero img{object-position:50% 60%}
@@ -102,29 +113,29 @@ img{display:block;max-width:100%}
 .pin svg{width:26px;height:26px}
 
 /* ===== Huy hiệu chữ lồng ===== */
-.mono{display:block;width:64px;height:86px;margin:0 auto 18px;filter:drop-shadow(0 2px 3px rgba(74,49,34,.25))}
+.mono{display:block;width:72px;height:96px;margin:0 auto 18px}
 
 /* ===== Phong bì mở + thẻ mời ===== */
-.ienv{position:relative;margin:30px -12px 0;padding:24px 0 16px}
-.ienv-back{position:absolute;left:0;right:0;bottom:0;height:300px;border-radius:4px;z-index:1;box-shadow:0 12px 26px rgba(40,25,15,.35)}
-.ienv-lace{position:absolute;left:3.5%;right:3.5%;top:0;bottom:150px;z-index:2;
-  background-color:#F6F3EE;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cg fill='none' stroke='%23D9D1C6' stroke-width='.9'%3E%3Ccircle cx='13' cy='13' r='4.2'/%3E%3Cellipse cx='13' cy='6.2' rx='1.9' ry='2.7'/%3E%3Cellipse cx='13' cy='19.8' rx='1.9' ry='2.7'/%3E%3Cellipse cx='6.2' cy='13' rx='2.7' ry='1.9'/%3E%3Cellipse cx='19.8' cy='13' rx='2.7' ry='1.9'/%3E%3C/g%3E%3Cg fill='%23CFC6BA'%3E%3Ccircle cx='13' cy='13' r='1.6'/%3E%3Ccircle cx='0' cy='0' r='2'/%3E%3Ccircle cx='26' cy='0' r='2'/%3E%3Ccircle cx='0' cy='26' r='2'/%3E%3Ccircle cx='26' cy='26' r='2'/%3E%3C/g%3E%3C/svg%3E");
-  background-size:26px 26px;
-  -webkit-mask:radial-gradient(circle at 50% 100%,#000 6.5px,transparent 7px) top/14px 8px repeat-x, linear-gradient(#000,#000) 0 7px/100% 100% no-repeat;
-          mask:radial-gradient(circle at 50% 100%,#000 6.5px,transparent 7px) top/14px 8px repeat-x, linear-gradient(#000,#000) 0 7px/100% 100% no-repeat;
-  filter:drop-shadow(0 1px 2px rgba(60,40,25,.25))}
-.icard{position:relative;z-index:3;margin:0 9%;background:#FDFCFA;padding:22px 14px 205px;text-align:center;
-  box-shadow:0 2px 10px rgba(60,40,25,.18)}
-.icard::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--grain);background-size:240px;opacity:.35;mix-blend-mode:multiply}
+/* Thẻ mời trên khăn ren + phong bì (ảnh chất liệu mẫu thevows, cắt 3 khúc: trên · giữa lặp · dưới)
+   Khăn ren lặp đúng chu kỳ 132px/840px nên thẻ dài bao nhiêu cũng không lộ đường nối. */
+.ienv{position:relative;margin:26px -22px 0;aspect-ratio:840/1140;display:flex;flex-direction:column;container-type:inline-size;
+  -webkit-mask-image:linear-gradient(transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(transparent,#000 3%,#000 97%,transparent)}
+.ienv > .iv{position:absolute;left:0;right:0;background-repeat:no-repeat;background-size:100% 100%;pointer-events:none}
+.iv-top{top:0;aspect-ratio:840/200;background-image:url(chat-lieu/the-tren.webp)}
+.iv-mid{top:23.8cqw;bottom:96.1cqw;background-image:url(chat-lieu/the-giua.webp);background-size:100% 15.714cqw!important;background-repeat:no-repeat round!important}
+.iv-bot{bottom:0;aspect-ratio:840/808;background-image:url(chat-lieu/the-duoi.webp)}
+.icard{position:relative;z-index:3;flex:1;padding:13.5% 15.5% 66%;text-align:center}
 .icard > *{position:relative}
 .ic-lead{font-family:var(--sans);font-weight:500;font-size:14px;letter-spacing:.03em;color:#8A6748;line-height:1.5}
-.icard .guest{font-size:30px;margin:2px 0 4px}
-.ic-name{font-family:var(--script);font-weight:400;color:var(--nau);line-height:1.25;margin-top:10px}
-.ic-and{font-family:var(--script);font-size:54px;line-height:.9;color:#A7A4A1;opacity:.85;margin:-12px 0 -16px;position:relative;z-index:0}
+.icard .guest{font-family:'LN British Green',var(--serif);text-transform:uppercase;font-size:25px;line-height:1.3;max-width:100%;padding:6px 12px 2px;margin:2px 0 6px}
+/* Tên cô dâu chú rể: font 1FTV VIP British Green (giống thiệp mẫu) — CHỈ dùng ở đây */
+.ic-name{font-family:'LN British Green',var(--serif);font-weight:400;text-transform:uppercase;letter-spacing:0;color:var(--nau);line-height:1.15;margin-top:10px;z-index:1}
+.icard .ic-name.fit{padding:2px 4px 0}
+/* "&" nhỏ, nằm đè giữa 2 tên cho 2 dòng sát nhau */
+.ic-and{font-family:var(--script);font-size:28px;line-height:1;height:18px;color:#A7A4A1;opacity:.8;margin:-4px 0 -2px;position:relative;z-index:0}
 .ic-and + .ic-name{margin-top:0}
 .ic-ev{margin-top:16px}
-.ic-ev-t{font-family:'Courier Prime',monospace;font-size:11.5px;letter-spacing:.2em;color:#A0805F;text-transform:uppercase;margin-bottom:4px}
+.ic-ev-t{font-family:'LN Braven',var(--serif);font-size:15px;letter-spacing:.16em;color:#A0805F;text-transform:uppercase;margin-bottom:4px}
 .ic-row{display:grid;grid-template-columns:1fr 1.25fr 1fr;border-top:1px solid #7A5636;border-bottom:1px solid #7A5636;padding:6px 0;
   font-family:var(--serif);font-size:15.5px;color:#6E4A33;text-transform:uppercase;white-space:nowrap}
 .ic-row > div + div{border-left:1px solid #7A5636}
@@ -136,12 +147,6 @@ img{display:block;max-width:100%}
   background:linear-gradient(#FAF7F3,#EFE8E0);color:#6E4A33;font-family:var(--serif);font-size:16px;text-decoration:none;box-shadow:0 1px 3px rgba(60,40,25,.15)}
 .ic-dir-i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#8E6448,#5A3B28);color:#F5E6D3;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px rgba(255,235,210,.35)}
 .ic-dir-i svg{width:15px;height:15px}
-.ienv-front{position:absolute;left:0;right:0;bottom:0;height:240px;z-index:4;border-radius:0 0 4px 4px;
-  clip-path:polygon(0 0,50% 52.5%,100% 0,100% 100%,0 100%);box-shadow:inset 0 0 26px rgba(15,8,4,.45)}
-.ienv-front svg{position:absolute;inset:0;width:100%;height:100%}
-.ienv-seal{position:absolute;left:50%;bottom:114px;width:74px;height:74px;transform:translate(-50%,50%);z-index:6;filter:drop-shadow(0 3px 4px rgba(30,15,5,.5))}
-.ienv-seal svg{width:100%;height:100%;overflow:visible}
-.ienv-bunny{position:absolute;left:56%;bottom:104px;width:36%;z-index:5;transform:rotate(-5deg);overflow:visible;filter:drop-shadow(0 2px 2px rgba(30,15,5,.35))}
 
 /* ===== Ảnh nền + 2 khung ===== */
 .duo{position:relative;height:500px;overflow:hidden}
@@ -149,11 +154,47 @@ img{display:block;max-width:100%}
 .duo .frames{position:absolute;left:4%;right:4%;top:22%;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .duo .frames img{width:100%;aspect-ratio:2/3;object-fit:cover;border:3px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 
+/* ===== Các phần dựng theo thiệp mẫu (khung thiết kế rộng 420, co giãn theo màn hình) =====
+   1 đơn vị --u = 1px của bản thiết kế 420px → toạ độ giữ đúng tỉ lệ trên mọi điện thoại. */
+@font-face{font-family:'LN British Green';src:url(font/british-green.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'LN Braven';src:url(font/braven.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'LN Desirable';src:url(font/desirable.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'LN Ecatherina';src:url(font/ecatherina.woff2) format('woff2');font-display:swap}
+.ld{position:relative;container-type:inline-size;overflow:hidden;text-align:center}
+.ld-in{position:relative;--u:calc(100cqw / 420);height:calc(var(--u) * var(--h))}
+.ld-in > *, .ld-g > *{position:absolute;left:calc(var(--u) * var(--x));top:calc(var(--u) * var(--y));width:calc(var(--u) * var(--w))}
+.ld-g{position:absolute;inset:0;width:auto!important;left:0!important;top:0!important}
+.ld .im{height:calc(var(--u) * var(--hh));background:center top/100% auto no-repeat;pointer-events:none}
+.ld .tx{color:var(--nau);font-weight:400;white-space:nowrap;margin:0}
+.ld .wseal{height:calc(var(--u) * var(--hh));background:url(chat-lieu/wax-seal.webp) center/100% 100% no-repeat;filter:brightness(1.2) saturate(1.45) hue-rotate(6deg);animation:sealPulse 1s ease-in-out infinite}
+@keyframes sealPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.ld .wseal{animation:none}}
+
+/* Timeline + Dress code: nền giấy thạch cao trắng, ren dập nổi */
+.tl-sec{background:#fff url(chat-lieu/plaster.webp) center top/100% auto repeat-y}
+/* Đồng bộ màu: phủ tông giấy ngà ấm của thiệp lên nền thạch cao trắng lạnh */
+.tl-sec::after{content:"";position:absolute;inset:0;background:#F8F5EF;mix-blend-mode:multiply;pointer-events:none}
+.tl-sec .orn{background-image:url(chat-lieu/ornament.webp);filter:contrast(.91)}
+.tl-sec .rlace{background-image:url(chat-lieu/lace-timeline.webp)}
+.tl-sec .rlace.flip{transform:scaleY(-1)}
+.tl-sec .w-wed{font-family:'LN Braven',var(--serif);font-size:calc(var(--u) * 42.64);line-height:1.6;text-transform:uppercase;text-align:left}
+.tl-sec .w-tl{font-family:'LN Desirable',var(--script);font-size:calc(var(--u) * 33);line-height:1.6;text-align:left}
+.tl-sec .t-time{font-family:var(--serif);font-weight:600;font-size:calc(var(--u) * 15);line-height:1.1;text-transform:uppercase}
+.tl-sec .t-what{font-family:var(--serif);font-size:calc(var(--u) * 13);line-height:1.1;text-transform:uppercase}
+.tl-sec .t-line{height:0;border-top:1px solid var(--nau)}
+.tl-sec .hyd{background-image:url(chat-lieu/hydrangea.webp)}
+.tl-sec .w-dc{font-family:'LN Ecatherina',var(--script);font-size:calc(var(--u) * 29);line-height:1.6}
+.tl-sec .w-nt{font-family:'LN Braven',var(--serif);font-size:calc(var(--u) * 22);line-height:1.6;text-transform:uppercase}
+.tl-sec .rlace2{background-image:url(chat-lieu/lace-dress.webp)}
+.tl-sec .dot{height:calc(var(--u) * 37);border-radius:50%}
+.tl-sec .dc-txt{font-family:var(--serif);font-weight:600;font-size:calc(var(--u) * 18);line-height:1.1;text-transform:uppercase}
+
+
 /* ===== Đếm ngược ===== */
 .cd-sec{padding:34px 20px 34px}
-.cd-sec .script{font-size:48px;margin-bottom:12px}
+.cd-sec .script{font-family:'LN Desirable',var(--script);font-size:46px;line-height:1.5;margin-bottom:18px}   /* font như chữ Timeline */
 .cd{display:inline-grid;grid-template-columns:repeat(4,64px);background:var(--nau);color:#fff;border-radius:999px;padding:10px 14px;box-shadow:0 6px 18px rgba(110,74,51,.28)}
-.cd b{display:block;font-size:20px;font-weight:500;line-height:1.2}
+.cd b{display:block;font-family:'LN British Green',var(--serif);font-size:26px;font-weight:400;letter-spacing:1px;line-height:1.15}   /* số như thiệp mẫu */
 .cd small{font-family:var(--sans);font-size:12px;font-weight:500}
 
 /* ===== Album ===== */
@@ -168,6 +209,12 @@ img{display:block;max-width:100%}
 /* ===== Xác nhận ===== */
 .rsvp-sec{padding:40px 24px 30px}
 .rsvp-sec .script{font-size:44px}
+/* Tiêu đề kiểu "WEDDING Timeline": chữ in Braven + chữ viết tay Desirable so le, cùng toạ độ khung 420 */
+.hd2{position:relative;margin:0 -24px 14px;container-type:inline-size}
+.hd2-in{--u:calc(100cqw / 420);position:relative;height:calc(var(--u) * 84)}
+.hd2 p{position:absolute;top:0;margin:0;white-space:nowrap;color:var(--nau);line-height:1.6;left:calc(var(--u) * var(--x))}
+.hd2 .a{font-family:'LN Braven',var(--serif);font-size:calc(var(--u) * 42.64);text-transform:uppercase}
+.hd2 .b{font-family:'LN Desirable',var(--script);font-size:calc(var(--u) * 33);top:calc(var(--u) * 26)}
 .rsvp-intro{font-size:16px;color:var(--nau-dam);max-width:330px;margin:4px auto 16px;line-height:1.6}
 .rsvp{display:flex;flex-direction:column;gap:14px;text-align:left}
 .rsvp input[type=text],.rsvp input[type=number],.pop textarea,.pop input[type=text]{width:100%;font:inherit;font-size:15px;color:var(--nau-dam);
@@ -178,12 +225,15 @@ img{display:block;max-width:100%}
 .rsvp .choice label{display:flex;align-items:center;gap:10px;padding:4px 0;cursor:pointer}
 .rsvp .choice input{accent-color:var(--nau);width:18px;height:18px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-family:var(--serif);text-decoration:none}
-.btn-fill{align-self:center;margin-top:4px;padding:11px 56px;border-radius:999px;background:var(--nau);color:#fff;font-weight:600;font-size:15px;letter-spacing:.2em;
+.btn-fill{align-self:center;margin-top:4px;padding:10px 52px;border-radius:999px;background:var(--nau);color:#fff;font-weight:400;font-size:18px;letter-spacing:.03em;   /* cùng chữ với nút Gửi quà */
+  
   box-shadow:0 6px 16px rgba(110,74,51,.3), inset 0 0 0 3px var(--nau), inset 0 0 0 4px rgba(255,255,255,.55)}
 .btn-fill[disabled]{opacity:.6;cursor:wait}
 .btn-line{margin-top:22px;padding:9px 34px;border-radius:999px;border:1px solid var(--nau);background:transparent;color:var(--nau);font-size:18px;letter-spacing:.03em}
 .btn-line svg{width:20px;height:20px}
 .rsvp-msg{min-height:22px;text-align:center;font-style:italic;font-size:14px}
+.rsvp .rsvp-msg:empty{min-height:0}
+#giftBtn2{margin-top:14px}   /* nút quà sát nút gửi xác nhận */
 .rsvp-done{display:none;padding:22px 16px;border:1px dashed var(--line);border-radius:18px;background:rgba(255,255,255,.7)}
 .rsvp-done .script{font-size:38px}
 
@@ -192,7 +242,7 @@ img{display:block;max-width:100%}
 .thanks img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .thanks::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(110,74,51,0) 30%,rgba(110,74,51,.55) 62%,rgba(74,49,34,.88) 100%)}
 .thanks .t{position:absolute;left:0;right:0;bottom:7%;z-index:2;padding:0 24px;color:#fff}
-.thanks .script{color:#fff;font-size:58px;text-shadow:0 2px 10px rgba(0,0,0,.3)}
+.thanks .script{color:#fff;font-family:'LN Ecatherina',var(--script);font-size:52px;line-height:1.5;margin-bottom:50px;text-shadow:0 2px 10px rgba(0,0,0,.3)}   /* font như chữ Thank you! của thiệp mẫu */
 .thanks p{font-size:14.5px;line-height:1.7;text-shadow:0 1px 4px rgba(0,0,0,.4)}
 .foot{background:var(--nau);color:#F4EAE0;text-align:center;padding:12px 12px 74px;font-size:15px;letter-spacing:.03em}
 
@@ -237,8 +287,24 @@ img{display:block;max-width:100%}
 .pop .x{position:absolute;right:10px;top:8px;background:none;border:0;font-size:24px;color:var(--nau-nhat);cursor:pointer;line-height:1;padding:6px}
 .pop form{display:flex;flex-direction:column;gap:12px}
 .pop textarea{border-radius:16px;min-height:96px;resize:vertical}
-.gift-card .acc{font-size:24px;font-weight:600;letter-spacing:.05em;margin:4px 0}
-.gift-card img{width:190px;height:190px;object-fit:contain;margin:6px auto 10px;background:#fff;padding:6px;border:1px solid var(--line)}
+.pop .box.gift-card{background:#EDE9E5 url(chat-lieu/md-giay.webp) center/cover;padding:22px 18px 20px}
+/* Hộp quà: 2 thẻ QR (chú rể / cô dâu) cùng concept giấy ngà + chữ nâu + dấu sáp vàng */
+.gq-title{font-family:'LN Braven',var(--serif);text-transform:uppercase;font-size:32px;line-height:1.2;color:var(--nau);margin:10px 0 10px}   /* cùng font chữ HỘP QUÀ / WEDDING */
+.gq-sub{font-family:'EB Garamond',var(--serif);font-size:14px;letter-spacing:.14em;color:#A0805F;text-transform:uppercase;margin:0 0 14px;position:relative}
+.gq-tabs{display:flex;margin:0 auto 16px;border:1px solid #CDBCAA;border-radius:999px;padding:3px;width:max-content;background:rgba(255,255,255,.5)}
+.gq-tab{border:0;background:none;padding:7px 18px;border-radius:999px;font-family:'LN Braven',var(--serif);letter-spacing:.12em;font-size:14px;color:var(--nau);cursor:pointer;text-transform:uppercase}
+.gq-tab.on{background:var(--nau);color:#fff}
+.gq-name{font-family:'LN British Green',var(--serif);text-transform:uppercase;font-size:24px;line-height:1.25;color:var(--nau)}
+.gq-bank{font-family:var(--serif);font-size:15px;letter-spacing:.04em;color:#7D6553;margin:2px 0 16px}
+.gq-frame{position:relative;width:min(230px,68vw);aspect-ratio:1;margin:0 auto;padding:16px;background:#FBF8F3;border:1px solid #B59A7E;
+  box-shadow:0 0 0 5px #FBF8F3,0 0 0 6px #CDBCAA,0 8px 18px rgba(74,49,34,.16)}
+.gq-qr{display:block;width:100%;height:100%;max-width:none}
+.gq-seal{position:absolute;left:50%;top:50%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);background:url(chat-lieu/wax-seal.webp) center/contain no-repeat;
+  filter:brightness(1.2) saturate(1.45) hue-rotate(6deg) drop-shadow(0 1px 2px rgba(40,25,15,.3))}
+.gq-hint{font-family:var(--sans);font-style:italic;font-size:12.5px;color:var(--nau-nhat);margin:16px 0 10px}
+.gq-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.gq-b{border:1px solid var(--nau);background:transparent;color:var(--nau);border-radius:999px;padding:8px 18px;font-family:var(--serif);font-size:14px;cursor:pointer}
+.gq-b.fill{background:var(--nau);color:#fff}
 #lightbox{position:fixed;inset:0;background:rgba(30,20,14,.93);display:none;align-items:center;justify-content:center;z-index:70;padding:14px}
 #lightbox.on{display:flex}
 #lightbox img{max-height:92vh}
@@ -247,64 +313,30 @@ img{display:block;max-width:100%}
 .petal{position:fixed;top:-30px;z-index:30;pointer-events:none;color:#C9A98F;opacity:.6;animation:fall linear forwards}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rot))}}
 
-/* ===== Màn mở thiệp: phong bì ===== */
+/* ===== Màn mở thiệp: phong bì sáp nâu (ảnh mẫu thevows) ===== */
 body.locked{overflow:hidden}
-#opener{position:fixed;inset:0;z-index:80;display:flex;justify-content:center;background:#ECE7E1;transition:opacity 1s ease, visibility 1s}
+#opener{position:fixed;inset:0;z-index:80;display:flex;justify-content:center;align-items:center;cursor:pointer;
+  background:#EDE9E5 url(chat-lieu/md-giay.webp) center/cover;transition:opacity 1s ease, visibility 1s}
 #opener.gone{opacity:0;visibility:hidden}
-#opener .sheet{width:100%;max-width:440px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:20px 16px 60px;overflow:hidden}
-.op-head{text-align:center;margin-bottom:58px;transition:opacity .6s, transform .6s}
-.op-head .ci{font-family:'Courier Prime',monospace;letter-spacing:.16em;font-size:17px;color:#6B5040}
-.op-head .gn{font-family:var(--script);font-size:46px;color:#6B4A33;line-height:1.2;margin-top:4px;position:relative}
-.op-head .gn .hh{display:inline-block;width:.32em;height:.32em;vertical-align:.62em;margin-right:-.14em;color:#F2416B;position:relative}
-.op-head .gn .hh::before{display:none;content:"";position:absolute;left:-.3em;top:-.04em;width:.26em;height:.26em;border-radius:50%;background:#D9D4D0;box-shadow:inset 0 0 0 1px #fff}
-.op-hint{margin-top:44px;font-family:'Courier Prime',monospace;font-style:italic;color:#8E847C;font-size:16px;transition:opacity .4s}
-.envwrap{position:relative;width:min(74vw,340px);aspect-ratio:344/236;perspective:900px;cursor:pointer;transition:transform 1s ease .9s}
-.env-back,.env-front{position:absolute;inset:0;border-radius:3px}
-.env-back{background:linear-gradient(160deg,#2E1F17,#22160F)}
-/* Nỉ da lộn sô-cô-la: sợi sáng li ti + mảng loang + nền ấm sáng giữa, tối mép */
-:root{
-  --suede:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .72 0 0 0 0 .57 0 0 0 0 .46 0 0 0 1 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
-  --suede-dark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .06 0 0 0 0 .04 0 0 0 1.5 -.8'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23d)'/%3E%3C/svg%3E");
-  --suede-mottle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' seed='21' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .37 0 0 0 0 .28 0 0 0 .45 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
-}
-.brown{background-color:#3B281F;
-  background-image:var(--suede),var(--suede-dark),var(--suede-mottle),
-    radial-gradient(ellipse 90% 80% at 45% 40%, #4A3429 0%, #422E24 55%, #37261D 100%);
-  background-size:220px,200px,500px,100% 100%}
-.env-front{box-shadow:0 10px 24px rgba(40,25,15,.35), inset 0 0 26px rgba(15,8,4,.45)}
-.flap .face.brown{background-image:var(--suede),var(--suede-dark),var(--suede-mottle),
-    linear-gradient(180deg,#4A3429 0%,#433026 70%,#3B291F 100%)}
-#opener .sheet.paper{background-color:#EDE9E5}
-.env-front{z-index:3;clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);box-shadow:0 10px 24px rgba(40,25,15,.35)}
-.env-front svg{position:absolute;inset:0;width:100%;height:100%}
-.env-shadow{position:absolute;inset:0;border-radius:3px;box-shadow:0 14px 30px rgba(40,25,15,.38), 0 2px 4px rgba(40,25,15,.3);z-index:0}
-.env-date{position:absolute;left:0;right:0;bottom:8%;z-index:4;text-align:center;font-family:'Courier Prime',monospace;font-weight:400;letter-spacing:.16em;font-size:clamp(15px,5vw,20px);
-  color:#DDB07E;text-shadow:0 1px 0 rgba(0,0,0,.35)}
-.letter{position:absolute;left:5%;right:5%;top:6%;height:88%;z-index:2;background:var(--paper);border-radius:2px;
-  box-shadow:0 2px 8px rgba(0,0,0,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
-  transition:transform 1.1s cubic-bezier(.3,.7,.3,1) .75s}
-.letter .l1{font-family:var(--serif);font-size:11px;letter-spacing:.3em;color:var(--nau-nhat)}
-.letter .l2{font-family:var(--script);font-size:30px;color:var(--nau);line-height:1.3}
-.flap{position:absolute;left:0;right:0;top:0;height:58%;z-index:5;transform-origin:50% 0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.5,0,.3,1) .3s}
-.flap .face{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);backface-visibility:hidden}
-.flap .face.back{transform:rotateX(180deg);background:linear-gradient(0deg,#2a1b13,#3a271c)}
-.flap .lace{position:absolute;inset:0;width:100%;height:100%;overflow:visible;backface-visibility:hidden;filter:drop-shadow(0 1.5px 1.2px rgba(10,5,2,.55))}
-.flap .ftext{position:absolute;left:0;right:0;top:9%;text-align:center;backface-visibility:hidden}
-.ftext .a{font-family:'Courier Prime',monospace;letter-spacing:.22em;font-size:clamp(12px,4vw,16px);color:#DDB07E;text-shadow:0 1px 0 rgba(0,0,0,.35)}
-.ftext .b{font-family:var(--script);font-size:clamp(26px,8.6vw,36px);line-height:1.3;margin-top:6px;color:#DDB07E;text-shadow:0 1px 0 rgba(0,0,0,.3)}
-.seal{position:absolute;left:50%;top:58%;width:20%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:7;transition:transform .45s ease, opacity .45s ease;filter:drop-shadow(0 3px 4px rgba(30,15,5,.45))}
-.seal svg{width:100%;height:100%;overflow:visible}
-.bunny{position:absolute;left:53%;top:53%;width:36%;z-index:6;transform:rotate(-4deg);transition:opacity .4s;overflow:visible;filter:drop-shadow(0 2px 2px rgba(30,15,5,.35))}
-.leaf{position:absolute;z-index:-1;pointer-events:none;overflow:visible;filter:drop-shadow(1px 3px 3px rgba(60,30,15,.28));transition:opacity .6s}
-.leaf.tr{left:76%;top:-46%;width:40%}
-.leaf.bl{left:-15%;top:74%;width:30%}
-#opener.open .seal{transform:translate(-50%,-50%) scale(1.35);opacity:0}
-#opener.open .bunny,#opener.open .op-hint{opacity:0}
-#opener.open .flap{transform:rotateX(180deg)}
-#opener.open .flap.under{z-index:1}
-#opener.open .letter{transform:translateY(-58%)}
-#opener.open .envwrap{transform:translateY(22%)}
-#opener.open .op-head{opacity:0;transform:translateY(-16px)}
+.op-stage{position:relative;width:min(100%, 440px, calc(100vh * 420 / 755));overflow:hidden;container-type:inline-size}
+@supports (height:1dvh){.op-stage{width:min(100%, 440px, calc(100dvh * 420 / 755))}}
+.op-art{position:relative;--u:calc(100cqw / 420);height:calc(var(--u) * 755)}
+.op-art > *{position:absolute;left:calc(var(--u) * var(--x));top:calc(var(--u) * var(--y));width:calc(var(--u) * var(--w));height:calc(var(--u) * var(--hh));margin:0}
+.op-art .ly{background-position:center;background-size:cover;background-repeat:no-repeat}
+.op-art .op-t{font-family:'EB Garamond',var(--serif);font-size:calc(var(--u) * 19);line-height:1.3;color:#665749;text-align:center;transition:opacity .6s, transform .6s}
+.op-art .op-hint{font-size:calc(var(--u) * 18)}
+.op-art .op-g{font-family:'LN Desirable',var(--script);font-size:calc(var(--u) * 31);line-height:1.4;color:#665749;text-align:center;padding:0;transition:opacity .6s, transform .6s}
+.op-tail{transform:rotate(118deg);pointer-events:none}
+.op-tail > i{position:absolute;left:0;top:0;width:73.55%;height:100%;background:url(chat-lieu/md-duoi-tho.webp) center/cover no-repeat}
+.op-seal,.op-open{transition:transform .5s ease, opacity .5s ease}
+.op-tap{pointer-events:none;animation:opTap 1.4s ease-in-out infinite}
+@keyframes opTap{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(6%,10%) scale(.88)}}
+@media (prefers-reduced-motion:reduce){.op-tap{animation:none}}
+.op-env,.op-lf{transition:transform 1s ease .25s, opacity 1s ease .25s}
+#opener.open .op-seal,#opener.open .op-open{transform:scale(1.35);opacity:0}
+#opener.open .op-tap,#opener.open .op-tail,#opener.open .op-hint{opacity:0;transition:opacity .4s}
+#opener.open .op-env,#opener.open .op-lf{transform:translateY(calc(var(--u) * 30));opacity:0}
+#opener.open .op-t,#opener.open .op-g{opacity:0;transform:translateY(-12px)}
 
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .9s ease, transform .9s ease}
 .reveal.in{opacity:1;transform:none}
@@ -318,34 +350,20 @@ body.locked{overflow:hidden}
 </head>
 <body class="locked">
 
-<!-- Màn mở thiệp -->
+<!-- Màn mở thiệp: phong bì sáp nâu (các lớp ảnh theo mẫu thevows, toạ độ khung 420×755) -->
 <div id="opener" role="dialog" aria-label="Mở thiệp">
-  <div class="sheet paper">
-    <div class="op-head">
-      <div class="ci">Cordially Invited:</div>
-      <div class="gn fit" id="opGuest" data-max="46">Quý khách</div>
-    </div>
-    <div class="envwrap" id="envwrap" role="button" tabindex="0" aria-label="Mở thiệp">
-      <div class="env-shadow"></div>
-      <div class="env-back"></div>
-      <div class="letter"><div class="l1">SAVE OUR DATE</div><div class="l2 fit" id="letterNames" data-max="30"></div><div class="l1" id="letterDate"></div></div>
-      <div class="env-front brown">
-        <svg viewBox="0 0 344 236" preserveAspectRatio="none"><g stroke="rgba(0,0,0,.5)" stroke-width="1.6" fill="none"><path d="M2 236L172 124M342 236L172 124"/></g><g stroke="rgba(255,215,185,.13)" stroke-width="1" fill="none"><path d="M2 233L172 121M342 233L172 121"/></g><path d="M0 236L172 124L344 236Z" fill="rgba(0,0,0,.08)"/></svg>
-      </div>
-      <div class="env-date" id="envDate"></div>
-      <div class="flap" id="flap">
-        <div class="face brown"></div>
-        <div class="face back"></div>
-        <svg class="lace" viewBox="0 0 344 137" id="lace"></svg>
-        <div class="ftext"><div class="a">A Love Letter From</div><div class="b fit" id="envNames" data-max="30"></div></div>
-      </div>
-      <div class="seal" id="seal"></div>
-      <svg class="bunny" viewBox="0 0 120 34" id="bunny"></svg>
-      <svg class="leaf tr" viewBox="0 0 150 260" id="leafTR"></svg>
-      <svg class="leaf bl" viewBox="0 0 150 150" id="leafBL"></svg>
-    </div>
-    <div class="op-hint">Click to open...</div>
-  </div>
+  <div class="op-stage"><div class="op-art">
+    <p class="op-t" style="--x:20;--y:45;--w:380;--hh:25">Trân trọng kính mời</p>
+    <div class="op-g fit" id="opGuest" data-max="31" style="--x:20;--y:82;--w:380;--hh:49">Quý khách</div>
+    <div class="ly op-lf" style="--x:1;--y:457;--w:88;--hh:96;background-image:url(chat-lieu/md-la-trai.webp)"></div>
+    <div class="ly op-lf" style="--x:304;--y:167;--w:180;--hh:249;background-image:url(chat-lieu/md-la-phai.webp)"></div>
+    <div class="ly op-env" id="envwrap" role="button" tabindex="0" aria-label="Mở thiệp" style="--x:35;--y:270;--w:349;--hh:242;background-image:url(chat-lieu/md-phong-bi.webp)"></div>
+    <div class="op-tail" style="--x:180.9;--y:327.5;--w:125.3;--hh:180.2"><i></i></div>
+    <div class="ly op-seal" style="--x:178;--y:377;--w:62;--hh:65;background-image:url(chat-lieu/md-dau-sap.webp)"></div>
+    <div class="ly op-open" style="--x:188;--y:395;--w:43;--hh:29;background-image:url(chat-lieu/md-chu-open.webp)"></div>
+    <div class="ly op-tap" style="--x:191;--y:385;--w:37;--hh:37;background-image:url(chat-lieu/md-tay-cham.webp)"></div>
+    <p class="op-t op-hint" style="--x:20;--y:709;--w:380;--hh:27">Chạm để mở thiệp</p>
+  </div></div>
 </div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -384,6 +402,7 @@ body.locked{overflow:hidden}
   <!-- 1. Bìa ảnh -->
   <section class="hero">
     <img id="heroImg" alt="Ảnh cưới">
+    <div class="hero-top">We're getting married</div>
     <div class="hero-text">
       <div class="script fit" id="heroNames" data-max="64"></div>
       <div class="sod">SAVE OUR DATE</div>
@@ -410,13 +429,12 @@ body.locked{overflow:hidden}
     <span class="pearl" style="width:20px;height:20px;left:8px;top:300px"></span>
     <span class="pearl" style="width:18px;height:18px;right:12px;top:760px"></span>
     <div class="reveal">
-      <svg class="mono" viewBox="0 0 84 112" id="mono"></svg>
+      <svg class="mono" viewBox="0 0 186 247" id="mono"></svg>
       <div class="fams" id="fams"></div>
     </div>
     <!-- Phong bì mở + thẻ mời bên trong -->
     <div class="ienv reveal">
-      <div class="ienv-back brown"></div>
-      <div class="ienv-lace"></div>
+      <div class="iv iv-mid"></div><div class="iv iv-top"></div><div class="iv iv-bot"></div>
       <div class="icard">
         <div class="ic-lead">Trân trọng kính mời</div>
         <div class="guest" id="guestName">Quý khách</div>
@@ -427,11 +445,28 @@ body.locked{overflow:hidden}
         <div id="icEvents"></div>
         <button type="button" class="ic-dir" id="icDir"><span class="ic-dir-i"><svg><use href="#pinI"/></svg></span>Chỉ đường</button>
       </div>
-      <div class="ienv-front brown">
-        <svg viewBox="0 0 400 240" preserveAspectRatio="none"><g fill="none" stroke-width="1.4"><path d="M0 240L200 126M400 240L200 126" stroke="rgba(0,0,0,.45)"/><path d="M0 237L200 123M400 237L200 123" stroke="rgba(255,215,185,.12)" stroke-width="1"/></g></svg>
+    </div>
+  </section>
+
+  <!-- 3b. Wedding Timeline + Dress code (dựng theo thiệp mẫu, đo đúng toạ độ) -->
+  <section class="ld tl-sec" id="tlSec">
+    <div class="ld-in" style="--h:1175">
+      <div class="im orn" style="--x:0;--y:13;--w:420;--hh:213"></div>
+      <div class="ld-g reveal">
+        <p class="tx w-wed" style="--x:59;--y:107;--w:259">Wedding</p>
+        <p class="tx w-tl" style="--x:187;--y:133;--w:237">Timeline</p>
       </div>
-      <div class="ienv-seal" id="seal2"></div>
-      <svg class="ienv-bunny" viewBox="0 0 120 34" id="bunny2"></svg>
+      <div class="im rlace" style="--x:17.85;--y:217;--w:376.7;--hh:175"></div>
+      <div class="im rlace flip" style="--x:17.85;--y:354.4;--w:376.7;--hh:255.7"></div>
+      <div class="wseal" style="--x:175;--y:217;--w:69;--hh:69"></div>
+      <div class="ld-g reveal" id="tlItems"></div>
+      <div class="im hyd" style="--x:146;--y:633;--w:121;--hh:96.4"></div>
+      <div class="ld-g reveal">
+        <p class="tx w-dc" style="--x:43;--y:729;--w:326">Dress code / trang phục</p>
+        <p class="tx w-nt" style="--x:106;--y:793;--w:201">Neutral Tones</p>
+      </div>
+      <div class="im rlace2" style="--x:20;--y:844;--w:380;--hh:301"></div>
+      <div class="ld-g reveal" id="dcItems"></div>
     </div>
   </section>
 
@@ -464,7 +499,7 @@ body.locked{overflow:hidden}
   <!-- 6. Xác nhận tham dự -->
   <section class="paper rsvp-sec" id="rsvpSec">
     <div class="reveal">
-      <div class="script fit" data-max="44">Xác Nhận Tham Dự</div>
+      <div class="hd2"><div class="hd2-in"><p class="a" style="--x:48">Xác nhận</p><p class="b" style="--x:176">Tham dự</p></div></div>
       <p class="rsvp-intro">Hãy xác nhận tham dự để chúng mình chuẩn bị đón tiếp thật chu đáo. Trân trọng!</p>
       <form class="rsvp" id="rsvpForm" novalidate>
         <input type="text" name="ten" id="rsvpName" placeholder="Tên của bạn" maxlength="80">
@@ -491,7 +526,7 @@ body.locked{overflow:hidden}
   <section class="thanks">
     <img id="thanksImg" alt="">
     <div class="t">
-      <div class="script">Thank You</div>
+      <div class="script">Thank you!</div>
       <p>Từ tận đáy lòng, chúng mình cảm ơn bạn đã dành tình cảm và có mặt trong ngày vui này. Sự hiện diện của bạn là món quà ý nghĩa nhất với gia đình chúng mình.</p>
     </div>
   </section>
@@ -533,7 +568,8 @@ body.locked{overflow:hidden}
 <!-- Hộp quà -->
 <div class="pop" id="giftPop"><div class="box gift-card">
   <button class="x" type="button" data-close aria-label="Đóng">×</button>
-  <div class="script">Hộp Quà Mừng Cưới</div>
+  <div class="gq-title">Hộp quà<br>mừng cưới</div>
+  <p class="gq-sub">Cảm ơn tấm lòng của bạn</p>
   <div id="giftBody"></div>
 </div></div>
 
@@ -549,8 +585,8 @@ body.locked{overflow:hidden}
                 index.html?nha=gai&ten=Chị%20Lan    (bản nhà gái)
    ===================================================================== */
 const CONFIG = {
-  groom: { short: "Trung", full: "Nguyễn Trọng Trung" },   // short: tên ngắn dùng ở phong bì, bìa, chân thiệp
-  bride: { short: "Tuyết", full: "Lê Thị Ánh Tuyết" },
+  groom: { short: "Trung", card: "Trọng Trung", full: "Nguyễn Trọng Trung" },   // short: phong bì, bìa, chân thiệp · card: tên trên thẻ mời
+  bride: { short: "Tuyết", card: "Ánh Tuyết", full: "Lê Thị Ánh Tuyết" },
   nhaTrai: { bo: "Nguyễn Trọng Dũng", me: "Trương Thị Khuyên" },
   nhaGai:  { bo: "Lê Văn Tuyến",      me: "Phan Thị Ngoan" },
 
@@ -586,12 +622,28 @@ const CONFIG = {
     duo2:   "anh/web/khung-phai.jpg",   // 5-khung-phai
     thanks: "anh/web/cam-on.jpg",       // 6-cam-on
   },
+
+  // Wedding Timeline (tối đa 3 mục cho vừa khung ren)
+  timeline: [
+    { time: "16:00", what: "Đón khách" },
+    { time: "16:30", what: "Chụp photobooth" },
+    { time: "17:00", what: "Khai tiệc" },
+  ],
+  // Dress code: 4 chấm màu + dòng chữ bên dưới
+  dressCode: {
+    colors: ["#A67B5B", "#E6D5BC", "#FFFFFF", "#808080"],   // nâu, be, trắng, xám
+    text: "Nâu - be - trắng - xám",
+  },
   album: window.ALBUM || [],            // anh-thiep\album\ → anh/web/album.js
 
   musicStart: 70,  // giây bắt đầu phát (điệp khúc 1:10). Hết bài thì quay lại đúng đoạn này.
   music: "nhac.mp3",   // Em Ellata - Đoạn kết (Happy Ending): đặt file nhac.mp3 cạnh index.html; thiếu file thì nút nhạc tự ẩn
   rsvpUrl: "https://script.google.com/macros/s/AKfycbzuRI2Iw0ncAggbwEFLhzTK41v9LJ3sYOk_omvY-tyMw9RuBxEggQVsHk3XoI5Jid4/exec",   // Web App Apps Script → sheet "Khách mời tham dự"
-  gift: { bank: "", soTK: "", chuTK: "", qr: "" },   // để trống bank thì ẩn nút quà
+  // Quà mừng: mã QR vẽ lại từ mã VietQR gốc (chat-lieu/qr-*.svg, dữ liệu giữ nguyên). Xoá hết thì ẩn nút quà.
+  gift: [
+    { who: "Chú rể", ten: "Nguyễn Trọng Trung", bank: "VIB", soTK: "065682907", qr: "chat-lieu/qr-chu-re.svg" },
+    { who: "Cô dâu", ten: "Lê Thị Ánh Tuyết", bank: "Vietcombank", soTK: "", qr: "chat-lieu/qr-co-dau.svg" },   // soTK trống: mã QR VCB không chứa số TK thật
+  ],
 };
 </script>
 
@@ -620,15 +672,32 @@ const CONFIG = {
   else document.querySelector(".duo").hidden = true;
   setImg("thanksImg", C.photos.thanks);
 
+  // Wedding Timeline + Dress code (toạ độ theo khung 420 của thiệp mẫu)
+  const at = (x, y, w, extra = "") => `style="--x:${x};--y:${y};--w:${w}${extra}"`;
+  $("tlItems").innerHTML = C.timeline.slice(0, 3).map((t, i) => {
+    const y = 318 + i * 80.5;
+    return `<p class="tx t-time" ${at(51, y, 311)}>${esc(t.time)}</p><p class="tx t-what" ${at(58, y + 20, 297)}>${esc(t.what)}</p>`
+      + (i < Math.min(C.timeline.length, 3) - 1 ? `<div class="t-line" ${at(187, y + 55.8, 39)}></div>` : "");
+  }).join("");
+  const cols = C.dressCode.colors.slice(0, 5), dx = 42, x0 = 204.5 - ((cols.length - 1) * dx + 37) / 2;
+  $("dcItems").innerHTML = cols.map((c, i) => `<div class="dot" ${at(x0 + i * dx, 942, 37)} data-c="${esc(c)}"></div>`).join("")
+    + `<p class="tx dc-txt" ${at(54, 1010, 311)}>${esc(C.dressCode.text)}</p>`;
+  $("dcItems").querySelectorAll(".dot").forEach(d => {
+    const c = d.dataset.c; d.style.background = c;
+    // màu sáng thì có viền nâu nhạt như mẫu
+    const n = parseInt(c.replace("#", ""), 16), lum = ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000;
+    if (lum > 200) d.style.border = "1px solid #DDD1BF";
+  });
+
   // Ngọc trai
   $("pearlRow1").innerHTML = [10,13,16,26,16,13,10].map(s => `<span class="pearl" style="width:${s}px;height:${s}px"></span>`).join("");
 
   // Tên
-  $("heroNames").dataset.max = 72;
-  $("heroNames").innerHTML = `${esc(first.short)}<span class="amp-s">&amp;</span>${esc(second.short)}`;
+  $("heroNames").dataset.max = 46;
+  $("heroNames").innerHTML = `<span class="hn">${esc(first.card || first.short)}</span><span class="amp-s">&amp;</span><span class="hn">${esc(second.card || second.short)}</span>`;
   $("heroDate").textContent = `${pad(d0.getDate())}. ${pad(d0.getMonth()+1)}. ${d0.getFullYear()}`;
-  $("n1").textContent = first.full;
-  $("n2").textContent = second.full;
+  $("n1").textContent = first.card || first.full;
+  $("n2").textContent = second.card || second.full;
   $("foot").textContent = `${first.short} & ${second.short} · ${pad(d0.getDate())}.${pad(d0.getMonth()+1)}.${d0.getFullYear()}`;
   if (guest) { $("guestName").textContent = guest; $("rsvpName").value = guest; $("wishName").value = guest; }
 
@@ -637,13 +706,11 @@ const CONFIG = {
   const fams = [fam("Nhà Trai", C.nhaTrai), fam("Nhà Gái", C.nhaGai)];
   $("fams").innerHTML = (side === "gai" ? fams.reverse() : fams).join("");
   $("inviteLine").textContent = events.length > 1 ? "tới dự lễ thành hôn & tiệc cưới của chúng tôi" : "tới dự tiệc cưới của chúng tôi";
-  // Huy hiệu chữ lồng: chữ cái đầu tên ngắn (T & T)
-  $("mono").innerHTML = `<defs><radialGradient id="monoG" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#FBF8F3"/><stop offset="1" stop-color="#E9E1D7"/></radialGradient></defs>
-    <ellipse cx="42" cy="56" rx="39" ry="53" fill="url(#monoG)" stroke="#8C6A50" stroke-width="2.2"/>
-    <ellipse cx="42" cy="56" rx="34" ry="48" fill="none" stroke="#B49378" stroke-width=".8"/>
-    <text x="30" y="55" text-anchor="middle" font-family="Lora, serif" font-size="30" fill="#6E4A33">${esc(first.short[0])}</text>
-    <text x="42" y="68" text-anchor="middle" font-family="Great Vibes, cursive" font-size="22" fill="#A57E5C">&amp;</text>
-    <text x="55" y="80" text-anchor="middle" font-family="Lora, serif" font-size="30" fill="#8C3B2E">${esc(second.short[0])}</text>`;
+  // Huy hiệu chữ lồng: khung rococo (thiệp mẫu) + 2 chữ cái đầu lồng chéo kiểu "CQ", font British Green
+  $("mono").innerHTML = `<image href="chat-lieu/khung-logo.webp" x="0" y="0" width="186" height="247"/>
+    <g font-family="'LN British Green', Lora, serif" font-size="104" fill="#6B4E22" text-anchor="middle">
+      <text x="76" y="148">${esc(first.short[0].toUpperCase())}</text>
+      <text x="112" y="186" opacity=".93">${esc(second.short[0].toUpperCase())}</text></g>`;
 
   // Dựng trái tim vân tay: mỗi dấu là 1 hình bầu dục nghiêng, vân là các vòng đồng tâm có chỗ đứt
   (() => {
@@ -724,122 +791,33 @@ const CONFIG = {
     timer = setInterval(() => show(cur + 1), 4000);
   }
 
-  // ===== Màn mở thiệp: vẽ phong bì =====
-  const svgNS = "http://www.w3.org/2000/svg";
-  $("opGuest").innerHTML = `<span class="hh"><svg width="100%" height="100%" viewBox="0 0 24 24"><use href="#heart"/></svg></span>${esc(guest || "Quý khách")}`;
-  $("envNames").textContent = $("letterNames").textContent = `${first.short} & ${second.short}`;
-  $("envDate").textContent = $("letterDate").textContent = `${pad(d0.getDate())}. ${pad(d0.getMonth()+1)}. ${d0.getFullYear()}`;
-  // Ren viền nắp
-  const edge = "M0 0L172 137L344 0";
-  // Ren: dải ren rộng trên mép nắp, mép ngoài vỏ sò lớn, mép trong vỏ sò nhỏ, giữa là lỗ ren
-  (() => {
-    // Ren móc: 2 hàng vỏ sò lớn ở mép ngoài (vòng cung có lỗ), thân ren lưới mắt cáo, mép trong răng cưa nhỏ
-    const LACE = "#6F5847", DARK = "#2E2018", LIGHT = "#957A66";
-    let s = "";
-    const edgeLace = (ax, ay, bx, by, nx, ny) => {
-      const L = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / L, uy = (by - ay) / L, W = 17;
-      const P = (t, o) => [ax + ux * t + nx * o, ay + uy * t + ny * o].map(v => +v.toFixed(1));
-      const pt = p => p.join(",");
-      const q = [P(0, 0), P(L, 0), P(L, -W), P(0, -W)].map(pt).join(" ");
-      s += `<polygon points="${q}" fill="${LACE}"/>`;
-      const c = (p, r, fill, extra = "") => `<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${fill}" ${extra}/>`;
-      const step = 9;
-      for (let t = step / 2; t < L - 2; t += step) {
-        // vỏ sò lớn mép ngoài: nửa vòng tròn + vòng cung trong + 3 lỗ nhỏ
-        s += c(P(t, 0.5), 5.2, LACE);
-        s += `<path d="M${pt(P(t - 3.6, .8))}Q${pt(P(t, 6))} ${pt(P(t + 3.6, .8))}" stroke="${DARK}" stroke-width=".8" fill="none" opacity=".75"/>`;
-        s += c(P(t - 2, 2.4), .7, DARK) + c(P(t, 3.2), .7, DARK) + c(P(t + 2, 2.4), .7, DARK);
-        // thân ren: lưới mắt cáo + bông nhỏ
-        s += c(P(t, -4.2), 2.2, DARK, 'opacity=".9"');
-        s += c(P(t, -4.2), 2.2, "none", `stroke="${LIGHT}" stroke-width=".7"`);
-        s += c(P(t + step / 2, -6.8), 1.3, DARK, 'opacity=".85"');
-        s += c(P(t, -9.6), 1.6, DARK, 'opacity=".8"');
-        s += `<path d="M${pt(P(t - step / 2, -12))}L${pt(P(t, -7.2))}L${pt(P(t + step / 2, -12))}" stroke="${LIGHT}" stroke-width=".55" fill="none" opacity=".7"/>`;
-        // răng cưa nhỏ mép trong
-        s += c(P(t + step / 2, -W), 2.1, LACE);
-      }
-      s += `<path d="M${pt(P(0, -1.6))}L${pt(P(L, -1.6))}M${pt(P(0, -14))}L${pt(P(L, -14))}" stroke="${DARK}" stroke-width=".6" opacity=".5" fill="none"/>`;
-    };
-    const k = Math.hypot(172, 137), nL = [-137 / k, 172 / k], nR = [137 / k, 172 / k];
-    edgeLace(0, 0, 172, 137, ...nL);
-    edgeLace(344, 0, 172, 137, ...nR);
-    $("lace").innerHTML = `<defs><clipPath id="laceClip"><rect x="0" y="0" width="344" height="160"/></clipPath></defs>
-      <g clip-path="url(#laceClip)"><g filter="url(#rough)" opacity=".97">${s}</g></g>`;
-  })();
-  // Dấu sáp: dùng chung cho phong bì mở thiệp (vàng, "Open") và túi thẻ mời (đồng, "save the date")
-  const sealSVG = (id, c, label) => {
-    let pts = [];
-    for (let i = 0; i < 90; i++) { const a = i / 90 * Math.PI * 2, r = 44 + Math.sin(a * 7 + .4) * 3.4 + Math.sin(a * 13) * 1.1;
-      pts.push(`${(Math.cos(a) * r).toFixed(1)},${(Math.sin(a) * r).toFixed(1)}`); }
-    return `<svg viewBox="-50 -50 100 100"><defs>
-      <radialGradient id="${id}a" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="${c[0]}"/><stop offset=".3" stop-color="${c[1]}"/><stop offset=".7" stop-color="${c[2]}"/><stop offset="1" stop-color="${c[3]}"/></radialGradient>
-      <radialGradient id="${id}b" cx="60%" cy="65%" r="70%"><stop offset="0" stop-color="${c[4]}"/><stop offset="1" stop-color="${c[5]}"/></radialGradient></defs>
-      <polygon points="${pts.join(" ")}" fill="url(#${id}a)"/>
-      <circle r="33" fill="url(#${id}b)" stroke="${c[6]}" stroke-width="2" opacity=".9"/>
-      <circle r="31" fill="none" stroke="${c[7]}" stroke-width=".8" opacity=".7"/>
-      <g font-family="Great Vibes, cursive" text-anchor="middle">
-        <g fill="${c[8]}" transform="translate(1 1.4)" opacity=".75">${label}</g>
-        <g fill="${c[9]}" stroke="${c[6]}" stroke-width=".5" paint-order="stroke">${label}</g></g></svg>`;
-  };
-  $("seal").innerHTML = sealSVG("sg", ["#FFF0B8","#E8BC55","#B98326","#7C5212","#D9A640","#A87420","#8E6015","#F7DB8B","#6E4510","#FAD983"],
-    `<text y="10" font-size="34">Open</text>`);
-  $("seal2").innerHTML = sealSVG("sc", ["#FBE3C6","#DDA06C","#A9673A","#6B3A1E","#C98B58","#94592F","#7A4724","#F3CFA6","#5E3317","#F6DDBB"],
-    `<text y="-11" font-size="19">save</text><text y="3" font-size="17">the</text><text y="19" font-size="19">date</text>`);
-  // Cỏ đuôi thỏ (mỗi chỗ một bộ defs riêng vì phong bì mở thiệp sẽ bị gỡ khỏi trang)
-  const bunnySVG = id => `<defs><radialGradient id="${id}g" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#F5EADC"/><stop offset=".6" stop-color="#D5BB9C"/><stop offset="1" stop-color="#A88664"/></radialGradient>
-    <filter id="${id}f" x="-20%" y="-60%" width="140%" height="220%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs>
-    <path d="M0 19Q30 18 62 16" stroke="#B9A089" stroke-width="1.1" fill="none"/>
-    <path d="M56 16C64 4 110 4 121 14C110 26 64 28 56 16Z" fill="url(#${id}g)" filter="url(#${id}f)"/>
-    <path d="M60 16C76 13 100 13 118 14" stroke="#E9D8C4" stroke-width=".6" fill="none" opacity=".7" filter="url(#${id}f)"/>`;
-  $("bunny").innerHTML = bunnySVG("bt");
-  $("bunny2").innerHTML = bunnySVG("bt2");
-  // Cành bạch đàn màu đồng
-  // Lá bạch đàn đồng ánh kim: lá trứng đầu nhọn, gân giữa + gân phụ, cuống ngắn
-  const leaf = (gid, L, deg, x, y) => {
-    const W = L * .6, f = v => v.toFixed(1);
-    let veins = "";
-    for (let k = 1; k <= 4; k++) { const vx = L * (.14 + k * .17), vw = W * (.85 - k * .14);
-      veins += `M${f(vx)} 0L${f(vx + L*.14)} ${f(-vw)}M${f(vx)} 0L${f(vx + L*.14)} ${f(vw)}`; }
-    return `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(deg)})">
-      <path d="M0 0L${f(L*.08)} 0" stroke="#7A4A2E" stroke-width="1.4"/>
-      <path d="M${f(L*.06)} 0C${f(L*.2)} ${f(-W*1.15)} ${f(L*.78)} ${f(-W*.95)} ${L} 0C${f(L*.78)} ${f(W*.95)} ${f(L*.2)} ${f(W*1.15)} ${f(L*.06)} 0Z" fill="url(#${gid})"/>
-      <path d="M${f(L*.06)} 0L${f(L*.96)} 0" stroke="#F3D2BA" stroke-width=".9" opacity=".75"/>
-      <path d="${veins}" stroke="#F0CDB4" stroke-width=".5" opacity=".45"/></g>`;
-  };
-  const branch = (svg, stem, leaves) => {
-    const gid = svg.id + "g";
-    let s = `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#EAC3AC"/><stop offset=".35" stop-color="#C08A6C"/><stop offset=".55" stop-color="#8E5B42"/>
-      <stop offset=".75" stop-color="#BA8469"/><stop offset="1" stop-color="#6E4532"/></linearGradient></defs>`;
-    s += `<path d="${stem}" fill="none" stroke="#8A5536" stroke-width="2" stroke-linecap="round"/>`;
-    s += leaves.map(([x, y, deg, L]) => leaf(gid, L, deg, x, y)).join("");
-    svg.innerHTML = s;
-  };
-  // mỗi lá: [x, y, góc, dài]
-  branch($("leafTR"), "M70 255C74 200 80 150 86 100C90 60 95 30 100 8", [
-    [100, 10, -20, 46], [100, 8, -80, 42], [95, 45, 205, 54], [94, 55, -12, 56],
-    [88, 98, 192, 52], [87, 110, 14, 58], [83, 150, 32, 54], [80, 178, 168, 40], [76, 208, 42, 48]]);
-  branch($("leafBL"), "M140 10C110 40 70 85 20 140", [
-    [124, 24, 120, 42], [112, 38, 205, 40], [92, 58, 100, 44], [76, 78, 192, 42], [52, 104, 118, 44], [30, 126, 178, 40]]);
+  // ===== Màn mở thiệp: tên khách =====
+  $("opGuest").textContent = guest || "Quý khách";
   // Mở thiệp
   const opener = $("opener");
   const openCard = () => {
     if (opener.classList.contains("open")) return;
     opener.classList.add("open");
-    setTimeout(() => $("flap").classList.add("under"), 720);
-    setTimeout(() => { opener.classList.add("gone"); document.body.classList.remove("locked"); }, 2700);
-    setTimeout(() => opener.remove(), 3800);
+    setTimeout(() => { opener.classList.add("gone"); document.body.classList.remove("locked"); }, 1500);
+    setTimeout(() => opener.remove(), 2600);
   };
   opener.addEventListener("click", openCard);
   $("envwrap").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openCard(); } });
 
   // Giữ tên/tiêu đề trên 1 dòng
-  const fitAll = () => document.querySelectorAll(".fit").forEach(el => {
-    const max = +el.dataset.max, min = Math.max(9, max * .55);
-    let size = max; el.style.fontSize = size + "px";
-    while (el.scrollWidth > el.clientWidth && size > min) { size -= .5; el.style.fontSize = size + "px"; }
-  });
+  const fitAll = () => {
+    document.querySelectorAll(".fit").forEach(el => {
+      const max = +el.dataset.max, min = Math.max(9, max * .55);
+      let size = max; el.style.fontSize = size + "px";
+      while (el.scrollWidth > el.clientWidth && size > min) { size -= .5; el.style.fontSize = size + "px"; }
+    });
+    // 2 tên trên thẻ mời luôn cùng cỡ chữ (lấy theo tên dài hơn)
+    const s = Math.min(parseFloat($("n1").style.fontSize), parseFloat($("n2").style.fontSize));
+    if (s) $("n1").style.fontSize = $("n2").style.fontSize = s + "px";
+  };
   fitAll(); document.fonts && document.fonts.ready.then(fitAll); addEventListener("resize", fitAll);
+  // Font tên nằm trong thẻ còn ẩn lúc đầu → chủ động tải rồi canh lại cỡ chữ
+  document.fonts && document.fonts.load("40px 'LN British Green'", "NGUYỄN").then(fitAll).catch(() => {});
 
   // Gửi dữ liệu về Google Sheet
   const send = async data => {
@@ -915,25 +893,65 @@ const CONFIG = {
   }
 
   // Quà mừng
-  if (C.gift.bank) {
+  const gifts = (Array.isArray(C.gift) ? C.gift : []).filter(g => g.qr || g.soTK);
+  if (side === "gai") gifts.reverse();   // bản nhà gái: cô dâu trước
+  if (gifts.length) {
     $("giftBtn").hidden = false; $("giftBtn2").hidden = false;
-    $("giftBody").innerHTML = `${C.gift.qr ? `<img src="${esc(src(C.gift.qr))}" alt="Mã QR chuyển khoản">` : ""}
-      <div>CTK: ${esc(C.gift.chuTK)}</div><div class="acc">${esc(C.gift.soTK)}</div><div>${esc(C.gift.bank)}</div>
-      <button class="btn btn-line" type="button" id="copyBtn" style="font-size:15px">Sao chép số tài khoản</button>`;
+    const tabs = gifts.length > 1 ? `<div class="gq-tabs">${gifts.map((g, i) => `<button type="button" class="gq-tab${i ? "" : " on"}" data-tab="${i}">${esc(g.who)}</button>`).join("")}</div>` : "";
+    $("giftBody").innerHTML = tabs + gifts.map((g, i) => `<div class="gq" data-i="${i}"${i ? " hidden" : ""}>
+      <div class="gq-name">${esc(g.ten)}</div>
+      <div class="gq-bank">${esc(g.bank)}${g.soTK ? " · " + esc(g.soTK) : ""}</div>
+      ${g.qr ? `<div class="gq-frame"><img class="gq-qr" src="${esc(src(g.qr))}" alt="Mã QR chuyển khoản ${esc(g.who)}"><span class="gq-seal"></span></div>
+      <div class="gq-hint">Mở ứng dụng ngân hàng và quét mã</div>` : ""}
+      <div class="gq-btns">${g.soTK ? `<button type="button" class="gq-b fill" data-copy="${i}">Sao chép số TK</button>` : ""}${g.qr ? `<button type="button" class="gq-b" data-save="${i}">Lưu mã QR</button>` : ""}</div>
+    </div>`).join("");
+    // Lưu ảnh mã QR (để khách mở app ngân hàng quét từ thư viện ảnh)
+    const load = u => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = u; });
+    const saveQR = async g => {
+      const [qr, seal] = await Promise.all([load(src(g.qr)), load("chat-lieu/wax-seal.webp")]);
+      const W = 900, H = 1180, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+      x.fillStyle = "#F4EFE8"; x.fillRect(0, 0, W, H);
+      x.strokeStyle = "#B59A7E"; x.lineWidth = 2; x.strokeRect(30, 30, W - 60, H - 60); x.strokeRect(42, 42, W - 84, H - 84);
+      x.textAlign = "center"; x.fillStyle = "#6E4A33";
+      x.font = "64px 'LN Ecatherina', serif"; x.fillText("Mừng cưới", W / 2, 150);
+      x.font = "56px 'LN British Green', serif"; x.fillText(g.ten.toUpperCase(), W / 2, 250);
+      x.font = "34px Lora, serif"; x.fillStyle = "#7D6553"; x.fillText(g.bank + (g.soTK ? " · " + g.soTK : ""), W / 2, 310);
+      const q = 640, qx = (W - q) / 2, qy = 380;
+      x.fillStyle = "#FBF8F3"; x.fillRect(qx - 44, qy - 44, q + 88, q + 88); x.strokeRect(qx - 44, qy - 44, q + 88, q + 88);
+      x.drawImage(qr, qx, qy, q, q);
+      const sz = q * .2; x.filter = "brightness(1.2) saturate(1.45) hue-rotate(6deg)"; x.drawImage(seal, W / 2 - sz / 2, qy + q / 2 - sz / 2, sz, sz); x.filter = "none";
+      x.font = "italic 28px Quicksand, sans-serif"; x.fillStyle = "#9A7B66"; x.fillText("Quét bằng ứng dụng ngân hàng", W / 2, qy + q + 110);
+      c.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `ma-qr-mung-cuoi-${g.who === "Cô dâu" ? "co-dau" : "chu-re"}.png`;
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }, "image/png");
+    };
+    $("giftBody").onclick = async e => {
+      const t = e.target.closest("button"); if (!t) return;
+      if (t.dataset.tab) {
+        $("giftBody").querySelectorAll(".gq-tab").forEach(b => b.classList.toggle("on", b === t));
+        $("giftBody").querySelectorAll(".gq").forEach(d => d.hidden = d.dataset.i !== t.dataset.tab);
+      } else if (t.dataset.copy) {
+        try { await navigator.clipboard.writeText(gifts[+t.dataset.copy].soTK); t.textContent = "Đã sao chép ✓"; } catch { t.textContent = gifts[+t.dataset.copy].soTK; }
+      } else if (t.dataset.save) {
+        const old = t.textContent; t.textContent = "Đang lưu..."; try { await saveQR(gifts[+t.dataset.save]); } catch {} t.textContent = old;
+      }
+    };
     $("giftBtn").onclick = $("giftBtn2").onclick = () => openPop("giftPop");
-    $("copyBtn").onclick = async () => { try { await navigator.clipboard.writeText(C.gift.soTK); $("copyBtn").textContent = "Đã sao chép ✓"; } catch {} };
   }
 
   // Nhạc: tự bật ở lần chạm đầu tiên
   const audio = $("music"), mb = $("musicBtn");
   if (C.music) {
-    audio.src = encodeURI(C.music); audio.preload = "metadata"; mb.hidden = false;
+    audio.src = encodeURI(C.music) + (+C.musicStart ? "#t=" + +C.musicStart : ""); audio.preload = "metadata"; mb.hidden = false;
     audio.addEventListener("error", () => { mb.hidden = true; });   // chưa có file nhạc → ẩn nút
     // Phát từ điệp khúc, hết bài quay lại điệp khúc
     const start = +C.musicStart || 0;
     if (start) {
       audio.loop = false;
-      audio.addEventListener("loadedmetadata", () => { if (start < audio.duration) audio.currentTime = start; }, { once: true });
+      // Tua tới điệp khúc: thử ở mọi mốc (iPhone chỉ nạp nhạc khi bấm phát nên loadedmetadata đến muộn)
+      const seek = () => { if (audio.currentTime < start - 1 && (!audio.duration || start < audio.duration)) { try { audio.currentTime = start; } catch {} } };
+      let started = false;
+      ["loadedmetadata", "canplay"].forEach(ev => audio.addEventListener(ev, () => { if (!started) seek(); }));
+      audio.addEventListener("playing", () => { if (!started) { seek(); started = true; } });
       audio.addEventListener("ended", () => { audio.currentTime = start; audio.play().catch(() => {}); });
     }
     const ui = on => { mb.classList.toggle("mute", !on); mb.classList.toggle("fill", on); mb.innerHTML = `<svg><use href="#${on ? "volI" : "muteI"}"/></svg>`; };
