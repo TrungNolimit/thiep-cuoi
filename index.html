@@ -658,6 +658,9 @@ const CONFIG = {
       { title: "Tiệc Cưới", titleEn: "Wedding Reception", time: "17:00", date: "2026-12-27", lunar: "Nhằm ngày 19 tháng 11 năm Bính Ngọ",
         place: "Tư gia nhà gái", placeEn: "Bride's family home",
         address: "533 Đường Lê Quang Hoà, Phường Thượng Hồng, Hưng Yên", map: "" },
+      { title: "Lễ Vu Quy", titleEn: "Wedding Ceremony", time: "10:00", date: "2026-12-28", lunar: "Nhằm ngày 20 tháng 11 năm Bính Ngọ",
+        place: "Tư gia nhà gái", placeEn: "Bride's family home",
+        address: "533 Đường Lê Quang Hoà, Phường Thượng Hồng, Hưng Yên", map: "" },
     ],
   },
 
@@ -811,7 +814,7 @@ const CONFIG = {
   const fams = [fam(T("Nhà Trai", "Groom's Family"), C.nhaTrai), fam(T("Nhà Gái", "Bride's Family"), C.nhaGai)];
   $("fams").innerHTML = (side === "gai" ? fams.reverse() : fams).join("");
   [...$("fams").children].forEach((d, i) => { d.dataset.anim = i ? "fadeInRight" : "fadeInLeft"; });
-  $("inviteLine").textContent = events.length > 1 ? T("tới dự lễ thành hôn & tiệc cưới của chúng tôi", "to our wedding ceremony & reception") : T("tới dự tiệc cưới của chúng tôi", "to our wedding reception");
+  $("inviteLine").textContent = events.length > 1 ? T(side === "gai" ? "tới dự lễ vu quy & tiệc cưới của chúng tôi" : "tới dự lễ thành hôn & tiệc cưới của chúng tôi", "to our wedding ceremony & reception") : T("tới dự tiệc cưới của chúng tôi", "to our wedding reception");
   // Huy hiệu chữ lồng: khung rococo (thiệp mẫu) + 2 chữ cái đầu lồng chéo kiểu "CQ", font British Green
   $("mono").innerHTML = `<image href="chat-lieu/khung-logo.webp" x="0" y="0" width="186" height="247"/>
     <g font-family="'LN British Green', Lora, serif" font-size="104" fill="#6B4E22" text-anchor="middle">
