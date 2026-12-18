@@ -631,6 +631,7 @@ body.locked{overflow:hidden}
    Link khách:  index.html?ten=Anh%20Nam            (bản nhà trai, mặc định)
                 index.html?lang=en&ten=Mr%20John    (bản tiếng Anh, thêm lang=en vào link nào cũng được)
                 index.html?nha=gai&ten=Chị%20Lan    (bản nhà gái)
+                index.html?nv&ten=Anh%20Nam         (bản nhân viên: nhà trai, chỉ ngày 27)
    ===================================================================== */
 const CONFIG = {
   groom: { short: "Trung", card: "Trọng Trung", full: "Nguyễn Trọng Trung" },   // short: phong bì, bìa, chân thiệp · card: tên trên thẻ mời
@@ -695,6 +696,7 @@ const CONFIG = {
   // Khách riêng dùng link ngắn: https://trungnolimit.github.io/thiep-cuoi/?MÃ   (mã viết thường, không dấu)
   khachRieng: {
     ck: { ten: "Chaona Chatchawan & Kaitik Lavanh", lang: "en" },
+    nv: { ngay: "27" },   // nhân viên công ty: bản nhà trai, chỉ ngày 27. Link: ?nv hoặc ?nv&ten=Anh%20Nam
   },
 
   gift: [
@@ -744,7 +746,10 @@ const CONFIG = {
   const guest = (q.get("ten") || (kr && kr.ten) || "").trim().slice(0, 60);
   const first = side === "gai" ? C.bride : C.groom;
   const second = side === "gai" ? C.groom : C.bride;
-  const events = C.events[side];
+  // ?ngay=27 (hoặc khách riêng có ngay) → chỉ hiện sự kiện của ngày đó
+  const onlyDay = +(q.get("ngay") || (kr && kr.ngay) || 0);
+  const evDay = onlyDay ? C.events[side].filter(e => +e.date.slice(8, 10) === onlyDay) : [];
+  const events = evDay.length ? evDay : C.events[side];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const src = p => encodeURI(p) + (window.BUILD ? "?v=" + window.BUILD : "");   // ảnh đổi là link đổi → không dính ảnh cũ
   const DOW = EN ? ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"] : ["Chủ Nhật","Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy"];
